@@ -13,6 +13,7 @@ COPY . .
 
 # Build
 RUN --mount=type=cache,target=/root/.cache/go-build \
+    --mount=type=cache,target=/go/pkg/mod \
     export GOFLAGS="${GOFLAGS:+${GOFLAGS} }-trimpath"; \
     make importer-build GO_BUILD_ENV='CGO_ENABLED=${CGO_ENABLED} GOOS=linux GOARCH=${TARGETARCH}'
 
