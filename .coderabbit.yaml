@@ -32,11 +32,7 @@ reviews:
         `Debug:`, `Helm:`, `Documentation:`.
       These examples are non-exhaustive. Use another feature, sub-component,
       or integration name when it describes the change more accurately.
-    * Treat logs, metrics, events, and visibility endpoints as user-facing observability changes.
-    * If the behavior change is controlled by a feature gate, mention that, e.g.
-      This behavior is gated by the <FeatureGate> feature gate.
-      Do not state whether the feature gate is enabled or disabled by default,
-      as this may differ across release branches and cherry-picks.
+    * Treat logs, metrics, and events as user-facing observability changes.
     * Use `NONE` when there is no user-facing change.
     * Use `ACTION REQUIRED:` only when users must take action when upgrading.
 

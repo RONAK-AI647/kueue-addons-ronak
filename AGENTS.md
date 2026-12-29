@@ -26,3 +26,5 @@ Kueue Add-ons follows the [Kubernetes AI Tool Usage Policy](https://www.kubernet
 - **No auto-close keywords or `#` mentions in commit messages.** [Keywords which can automatically close issues](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue) (for example `Fixes #123`) and `#` mentions are not allowed in commit messages — Prow flags them with the `do-not-merge/invalid-commit-message` label. Put issue references in the PR description instead.
 
 For contribution guidelines and local verification, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+For code reviews, release notes and tests, follow [Kueue's skills](https://github.com/kubernetes-sigs/kueue/tree/main/cmd/experimental/skills) where they apply.
