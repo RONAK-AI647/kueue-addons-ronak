@@ -345,6 +345,16 @@ image-presubmit: ## Build all images without pushing them.
 	trap 'status=$$?; $(DOCKER_BUILDX_CMD) rm "$$builder" || status=1; exit $$status' EXIT; \
 	BUILDX_BUILDER="$$builder" $(MAKE) -j1 debug-image-build importer-image-build kueue-populator-image-build kueue-priority-booster-image-build
 
+# Build and push all images for all PLATFORMS using one temporary BuildKit
+# builder so that the Go images share their build cache, then push the Helm
+# charts once every image push succeeds.
+.PHONY: image-pushing-postsubmit
+image-pushing-postsubmit: ## Build and push all images and Helm charts.
+	@builder=$$($(DOCKER_BUILDX_CMD) create --driver docker-container) || exit $$?; \
+	trap 'status=$$?; $(DOCKER_BUILDX_CMD) rm "$$builder" || status=1; exit $$status' EXIT; \
+	BUILDX_BUILDER="$$builder" $(MAKE) -j1 debug-image-push importer-image-push kueue-populator-image-push kueue-priority-booster-image-push
+	$(MAKE) -j1 helm-chart-push
+
 ##@ Release
 
 .PHONY: helm-chart-package
